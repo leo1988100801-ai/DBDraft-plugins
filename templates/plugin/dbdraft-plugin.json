@@ -1,0 +1,18 @@
+{
+    "format": 1,
+    "name": "naming-check",
+    "title": "命名检查",
+    "description": "按 snake_case 和表名前缀检查表名、字段名，列出不合规的名称和建议写法。",
+    "version": "1.0.0",
+    "category": "database-design",
+    "databases": null,
+    "author": "DBDraft",
+    "tags": ["命名", "规范检查"],
+    "entry": "index.mjs",
+    "tools": [
+        {
+            "name": "check_names",
+            "description": "检查一批表名或字段名是否符合 snake_case，可选要求表名带指定前缀。"
+        }
+    ]
+}

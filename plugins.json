@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "title": "DBDraft 官方插件",
+  "description": "DBDraft 审核过的数据库设计插件。插件只提供工具，不能联网、读写文件或执行命令。",
+  "plugins": []
+}
