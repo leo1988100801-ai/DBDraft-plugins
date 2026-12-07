@@ -144,7 +144,8 @@ function parseManifest(raw, problems) {
             problems.push(`工具 ${toolName} 重复声明`);
             continue;
         }
-        if (!toolDescription) problems.push(`工具 ${toolName} 缺少 description`);
+        if (!toolDescription)
+            problems.push(`工具 ${toolName} 缺少 description`);
         seen.add(toolName);
         parsedTools.push({ name: toolName, description: toolDescription });
     }
@@ -218,9 +219,7 @@ function checkPackage(files) {
             continue;
         }
         if (!FILE_EXTS.has(path.posix.extname(rel).toLowerCase())) {
-            problems.push(
-                `${rel}：只允许 ${[...FILE_EXTS].join('、')} 文件`
-            );
+            problems.push(`${rel}：只允许 ${[...FILE_EXTS].join('、')} 文件`);
             continue;
         }
         if (file.data.length > MAX_FILE_BYTES) {
@@ -239,9 +238,13 @@ function checkPackage(files) {
         problems.push(`缺少 ${MANIFEST}`);
         return { manifest: null, problems };
     }
-    const manifest = parseManifest(manifestFile.data.toString('utf8'), problems);
+    const manifest = parseManifest(
+        manifestFile.data.toString('utf8'),
+        problems
+    );
     for (const file of list) {
-        if (!CODE_EXTS.has(path.posix.extname(file.path).toLowerCase())) continue;
+        if (!CODE_EXTS.has(path.posix.extname(file.path).toLowerCase()))
+            continue;
         checkCode(file.path, file.data.toString('utf8'), paths, problems);
     }
     if (manifest?.entry) {
